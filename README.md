@@ -3,7 +3,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/steevesolomon-eng/senate-polls-vs-markets/blob/main/senate_project.ipynb)
 
-Code and data for an observational study comparing published polling averages with Polymarket prices across the 2026 US Senate elections. The full write-up is in the accompanying paper, *Polls & Prediction Markets* 
+Code and data for an observational study comparing published polling averages with Polymarket prices across the 2026 US Senate elections. The full write-up is in the accompanying paper, *Polls & Prediction Markets*. 
 
 The study asks five questions:
 
@@ -35,19 +35,18 @@ All findings are descriptive and do not show causation. See the paper for the li
 **Option A: Colab, nothing to download (default).**
 1. Click the Colab badge above and sign in to Google (needed only to run).
 2. Run the notebook from top to bottom. The setup cell clones this repository and reads the data from `data/`.
-3. **First run only:** the raw Polymarket price file is not in the repository (see *Data and credits*). Set `REFRESH = True` in the setup cell, run the setup cell and Section 9 (the only part that downloads Polymarket data), set `REFRESH = False`, then run from the top.
+3. 
 
 **Option B: use your own Google Drive.**
 1. Upload this repository's `data` folder to your Drive and name it `senate_project`.
 2. Set `USE_DRIVE = True` in the setup cell and run from the top. Drive asks for permission once per session.
-3. Do the same first-run Polymarket step as above.
+3. 
 
 Notes:
-- A new Polymarket pull includes prices after Nov 2, 2026. The analysis cuts them off at Nov 2, so results are unaffected, but the row count will differ from 49,273.
-- If `deepsyte_candidates_2026.csv` is missing, the notebook downloads it from DeepSyte's open-data page (used for party labels only).
-- A Colab Secret named `GOV_DATA_API_KEY` is needed only if the FEC cache file is missing. It is included here, so you normally will not need it.
+- The Polymarket price history is included, so a normal run downloads nothing. To re-download it yourself (optional), set `REFRESH = True` in the setup cell, run the setup cell and Section 9, set `REFRESH = False`, then run from the top. A new pull includes prices after Nov 2, 2026; the analysis cuts them off at Nov 2, but the row count will differ from 49,273 and the market-observation count in the sanity-check cell will differ with it.
+- `deepsyte_candidates_2026.csv` is included with DeepSyte's permission. The notebook only downloads it from DeepSyte's open-data page if the file is missing.
+- To re-pull FEC data you need your own free key from api.data.gov, stored as a Colab Secret named `GOV_DATA_API_KEY`. The FEC cache file is included, so a normal run does not need it.
 - Anything written during a run lives in that Colab session and disappears when it disconnects; download what you want to keep.
-- To re-pull FEC data you need your own free key from api.data.gov, stored as a Colab Secret named `GOV_DATA_API_KEY`
 
 ## What is in this repository
 
@@ -58,7 +57,8 @@ data/
                           polling_desk_update.csv, polling_desk_added_polls.csv,
                           polymarket_senate_market_register.csv,
                           polymarket_historical_coverage.csv,
-                          fec_senate_2026_candidates_RAW.csv,
+                          fec_senate_2026_candidates_RAW.csv,polymarket_2026_senate_raw.csv,
+                          deepsyte_candidates_2026.csv,
                           civicapi_race_87528_20261111_0903UTC.json,
                           all_35_us_senate_state_results.csv
   derived tables          final_25_state_sample.csv, poll_classification.csv,
@@ -76,8 +76,8 @@ The notebook sections follow the paper: Analysis 1 (Section 3), Analysis 2 (Sect
 
 - **Polls:** Polling Desk (polling-desk.com), with poll data from VoteHub and The New York Times, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data were filtered, merged and reformatted for this study.
 - **Election results:** civicAPI (https://civicapi.org). Counts are unofficial until certified.
-- **Candidates and parties:** OpenFEC API (api.open.fec.gov) and DeepSyte (deepsyte.app).
-- **Market prices:** Polymarket (Gamma API for market discovery, Data API v2 `prices-history` for prices). The raw price history is **not redistributed** here; regenerate it with Section 9 of the notebook. Derived tables built from it are included.
+- **Candidates and parties:** OpenFEC API (api.open.fec.gov) and DeepSyte (deepsyte.app). `deepsyte_candidates_2026.csv` is an unmodified copy included with DeepSyte's permission.
+- - **Market prices:** Polymarket (Gamma API for market discovery, Data API v2 `prices-history` for prices). The price history was obtained through Polymarket's public API for non-commercial academic research and is included only so readers can reproduce this study. Polymarket's terms apply to it, and it will be removed on request. It can also be re-downloaded with Section 9 of the notebook.
 - **Outside poll averages:** Decision Desk HQ and PollCheck figures are hand-entered with their source and retrieval date, and cited with attribution (see `external_aggregators.csv` and the paper's Appendix E).
 
 Each provider's own terms apply to its data. Check them before reusing anything beyond this study.
