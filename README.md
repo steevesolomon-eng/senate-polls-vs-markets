@@ -88,8 +88,9 @@ One election, 12 to 16 states with correlated errors; provisional vote counts; e
 
 ## Licence and citation
 
+- **Code:** [MIT](LICENSE). This covers the notebook only.
+- **Data:** not covered by the MIT licence. Each file stays under its original provider's terms (see Data and credits above).
 - Please cite as: *Steeve Solomon. Polls & Prediction Markets: the 2026 US Senate elections.*
-
 ## Contact
 
 Steeve Solomon/stevejr162@gmail.com
