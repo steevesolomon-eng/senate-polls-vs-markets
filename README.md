@@ -39,7 +39,6 @@ All findings are descriptive and do not show causation. See the paper for the li
 **Option B: use your own Google Drive.**
 1. Upload this repository's `data` folder to your Drive and name it `senate_project`.
 2. Set `USE_DRIVE = True` in the setup cell and run from the top. Drive asks for permission once per session.
-3. 
 
 Notes:
 - The Polymarket price history is included, so a normal run downloads nothing. To re-download it yourself (optional), set `REFRESH = True` in the setup cell, run the setup cell and Section 9, set `REFRESH = False`, then run from the top. A new pull includes prices after Nov 2, 2026; the analysis cuts them off at Nov 2, but the row count will differ from 49,273 and the market-observation count in the sanity-check cell will differ with it.
