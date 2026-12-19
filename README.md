@@ -35,7 +35,6 @@ All findings are descriptive and do not show causation. See the paper for the li
 **Option A: Colab, nothing to download (default).**
 1. Click the Colab badge above and sign in to Google (needed only to run).
 2. Run the notebook from top to bottom. The setup cell clones this repository and reads the data from `data/`.
-3. 
 
 **Option B: use your own Google Drive.**
 1. Upload this repository's `data` folder to your Drive and name it `senate_project`.
